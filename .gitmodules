@@ -1,0 +1,3 @@
+[submodule "adpm"]
+	path = adpm
+	url = https://github.com/afterdarksys/adpm

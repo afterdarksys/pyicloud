@@ -4,6 +4,7 @@ import click
 from rich.console import Console
 
 from icloud_cli.auth import AuthManager
+from icloud_cli.features import Features
 from icloud_cli.commands import devices, photos, drive, contacts, calendar
 
 console = Console()
@@ -43,12 +44,23 @@ def status():
         console.print(f"[green]Authenticated as: {api.data.get('dsInfo', {}).get('primaryEmail', 'Unknown')}[/green]")
 
 
-# Register command groups
+@main.command()
+def features():
+    """Show available features and installation options."""
+    Features.print_feature_status()
+
+
+# Register cloud command groups (always available)
 main.add_command(devices.devices)
 main.add_command(photos.photos)
 main.add_command(drive.drive)
 main.add_command(contacts.contacts)
 main.add_command(calendar.calendar)
+
+# Register local device commands (if pymobiledevice3 is available)
+if Features.has_device_support():
+    from icloud_cli.commands import local
+    main.add_command(local.local)
 
 
 if __name__ == "__main__":

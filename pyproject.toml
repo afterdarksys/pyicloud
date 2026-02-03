@@ -23,6 +23,17 @@ dependencies = [
 icloud = "icloud_cli.cli:main"
 
 [project.optional-dependencies]
+# Local device management (USB/WiFi connected devices)
+device = [
+    "pymobiledevice3>=4.0.0",
+]
+
+# All features
+full = [
+    "pymobiledevice3>=4.0.0",
+]
+
+# Development dependencies
 dev = [
     "pytest>=7.0.0",
     "black>=22.0.0",

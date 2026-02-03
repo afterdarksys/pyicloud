@@ -4,12 +4,20 @@ A fully-featured command-line interface for iCloud, built with Python. Access yo
 
 ## Features
 
+### Cloud Services (Always Available)
 - **Device Management** - Find My iPhone functionality (locate, play sound, lost mode)
 - **Photo Library** - Browse albums and download photos
 - **iCloud Drive** - Upload, download, and manage files
 - **Contacts** - List and search contacts
 - **Calendar** - View upcoming events
 - **Secure Authentication** - 2FA/2SA support with keyring credential storage
+
+### Local Device Management (Optional)
+- **Connected Devices** - Manage USB/WiFi connected iPhones/iPads
+- **App Management** - List and manage installed applications
+- **Device Information** - Detailed hardware and software information
+- **File System Access** - Direct device file access (coming soon)
+- **Backup/Restore** - Device backup and restore (coming soon)
 
 ## Installation
 
@@ -18,18 +26,77 @@ A fully-featured command-line interface for iCloud, built with Python. Access yo
 - Python 3.8 or higher
 - pip package manager
 
-### Install from source
+### Choose Your Installation
+
+The CLI uses an **intelligent installer** that lets you choose which features to install:
+
+#### Option 1: Cloud Services Only (Recommended for most users)
+```bash
+# Install base package (no complex dependencies)
+pip install -e .
+```
+
+This installs:
+- ✓ iCloud web services (Find My, Photos, Drive, Contacts, Calendar)
+- ✓ Works on any platform
+- ✓ No C dependencies or complex setup
+
+#### Option 2: Cloud + Local Device Management
+```bash
+# Install with USB/WiFi device support
+pip install -e ".[device]"
+```
+
+This adds:
+- ✓ All cloud features
+- ✓ Direct device communication (pymobiledevice3)
+- ✓ USB/WiFi connected device management
+
+#### Option 3: Everything
+```bash
+# Install all features
+pip install -e ".[full]"
+```
+
+#### Option 4: ADPM Installer (Zero External Dependencies)
+```bash
+# Download and run self-extracting installer
+./icloud-cli-installer
+```
+
+**ADPM** (AfterDark Package Manager) bundles all dependencies including C libraries:
+- ✓ No pip, no homebrew, no apt required
+- ✓ Pre-compiled libimobiledevice included
+- ✓ Self-extracting single-file installer
+- ✓ Perfect for air-gapped systems
+
+See [`adpm/README.md`](adpm/README.md) for building your own ADPM packages.
+
+#### Option 5: Build from Source (Advanced)
+```bash
+# Build libimobiledevice and dependencies from source
+./scripts/build-libimobiledevice.sh
+
+# Then install iCloud CLI
+pip install -e ".[device]"
+```
+
+**Building from source** is useful for:
+- ✓ Latest upstream code and features
+- ✓ Custom compilation flags and optimizations
+- ✓ Platforms without pre-built binaries
+- ✓ Development and debugging
+
+See [`scripts/README.md`](scripts/README.md) for detailed build instructions.
+
+### Check What's Installed
 
 ```bash
-# Clone or navigate to the repository
-cd /Users/ryan/development/pyicloud
-
-# Install in development mode
-pip install -e .
-
-# Or install dependencies directly
-pip install -r requirements.txt
+# See available features
+icloud features
 ```
+
+This shows what's installed and how to add missing features.
 
 ## Quick Start
 
@@ -50,7 +117,15 @@ You'll be prompted for your Apple ID and password. The CLI supports:
 icloud status
 ```
 
-### 3. Use Commands
+### 3. Check Available Features
+
+```bash
+icloud features
+```
+
+This shows which features are installed and how to enable optional ones.
+
+### 4. Use Commands
 
 ```bash
 # List devices
@@ -76,6 +151,11 @@ icloud contacts list
 
 # View calendar
 icloud calendar events --days 7
+
+# Local device management (if installed with [device] or [full])
+icloud local devices        # List USB/WiFi connected devices
+icloud local info           # Detailed device information
+icloud local apps           # List installed apps
 ```
 
 ## Commands
@@ -86,6 +166,7 @@ icloud calendar events --days 7
 icloud login [--username EMAIL] [--china]  # Login to iCloud
 icloud logout                              # Logout and clear credentials
 icloud status                              # Check authentication status
+icloud features                            # Show available features
 ```
 
 ### Devices (Find My)
@@ -134,6 +215,21 @@ icloud contacts info <name>                # Contact details
 icloud calendar events [--days N]          # List upcoming events
 icloud calendar today                      # Today's events
 ```
+
+### Local Device Management (Optional)
+
+Available when installed with `[device]` or `[full]` extras:
+
+```bash
+icloud local devices                       # List USB/WiFi connected devices
+icloud local info                          # Detailed device information
+icloud local apps                          # List installed applications
+icloud local backup [-o DIR]               # Backup device (coming soon)
+icloud local syslog                        # Stream system log (coming soon)
+icloud local screenshot                    # Take screenshot (coming soon)
+```
+
+**Note:** These commands require a device to be connected via USB or WiFi sync.
 
 ## Configuration
 
@@ -272,6 +368,7 @@ pyicloud/
 - **click** - CLI framework
 - **rich** - Beautiful terminal output
 - **keyring** - Secure credential storage
+- **ADPM** - AfterDark Package Manager for dependency bundling (optional)
 
 ## Security
 
@@ -286,7 +383,9 @@ MIT
 
 ## Credits
 
-Built on top of the excellent [pyicloud](https://github.com/picklepete/pyicloud) library by picklepete.
+- Built on top of the excellent [pyicloud](https://github.com/picklepete/pyicloud) library by picklepete
+- ADPM (AfterDark Package Manager) - Homage to Todd Bennett III, unixeng
+- Local device support powered by [pymobiledevice3](https://github.com/doronz88/pymobiledevice3)
 
 ## Contributing
 
