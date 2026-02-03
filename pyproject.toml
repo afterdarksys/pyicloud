@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icloud-cli"
+version = "0.1.0"
+description = "A fully-featured command-line interface for iCloud"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Ryan", email = "rjc@afterdarksys.com"}
+]
+dependencies = [
+    "pyicloud>=1.0.0",
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "keyring>=23.0.0",
+]
+
+[project.scripts]
+icloud = "icloud_cli.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "mypy>=0.950",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

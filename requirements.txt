@@ -1,0 +1,4 @@
+pyicloud>=1.0.0
+click>=8.0.0
+rich>=13.0.0
+keyring>=23.0.0
